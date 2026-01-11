@@ -1,0 +1,69 @@
+/* Swiper Container */
+.mySwiper {
+  position: relative;
+  width: 100%;
+}
+
+/* Pagination dots - একদম সেন্টারে এবং ছবির নিচে */
+.mySwiper .swiper-pagination {
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 50;
+}
+
+.mySwiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #d1d5db;
+  opacity: 1;
+  transition: 0.3s;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+  background-color: #00b207;
+  width: 20px; /* একটিভ ডটটি একটু লম্বা হবে আধুনিক দেখানোর জন্য */
+  border-radius: 10px;
+}
+
+/* Navigation Arrows (ডেস্কটপে থাকবে, মোবাইলে হাইড) */
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+  color: #00b207 !important;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.mySwiper .swiper-button-next::after,
+.mySwiper .swiper-button-prev::after {
+  font-size: 18px !important;
+  font-weight: bold;
+}
+
+/* Responsive Mobile Styles */
+@media (max-width: 768px) {
+  /* মোবাইলে নেভিগেশন এরো লুকানো থাকবে */
+  .mySwiper .swiper-button-next,
+  .mySwiper .swiper-button-prev {
+    display: none !important;
+  }
+
+  .mySwiper .swiper-pagination {
+    bottom: 15px !important;
+  }
+}
+
+/* Overlay Style */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  transition: opacity 0.3s ease;
+}
